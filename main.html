@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>35. Drawing App</title>
+  <style>
+    body { margin: 0; background: #222; }
+    canvas { display: block; margin: 20px auto; border: 3px solid #fff; background: white; }
+    .tools { text-align: center; padding: 10px; }
+    button { padding: 10px 20px; margin: 5px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="tools">
+    <button onclick="clearCanvas()">Tozalash</button>
+    <button onclick="changeColor('black')">Qora</button>
+    <button onclick="changeColor('red')">Qizil</button>
+    <button onclick="changeColor('blue')">Ko‘k</button>
+    <input type="range" id="size" min="1" max="50" value="5" oninput="changeSize()">
+  </div>
+  <canvas id="canvas" width="800" height="500"></canvas>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let color = 'black';
+    let size = 5;
+
+    ctx.lineCap = 'round';
+
+    canvas.addEventListener('mousedown', () => drawing = true);
+    canvas.addEventListener('mouseup', () => drawing = false);
+    canvas.addEventListener('mousemove', draw);
+
+    function draw(e) {
+      if (!drawing) return;
+      ctx.lineWidth = size;
+      ctx.strokeStyle = color;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    function changeColor(newColor) {
+      color = newColor;
+    }
+
+    function changeSize() {
+      size = document.getElementById('size').value;
+    }
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  </script>
+</body>
+</html>
